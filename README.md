@@ -8,7 +8,8 @@ Creates a GitHub OAuth identity provider, an allow-policy gated on org membershi
 
 ```hcl
 module "access" {
-  source = "github.com/gridwatch/terraform-cloudflare-zero-trust-access-github"
+  source  = "app.terraform.io/gridwatch/zero-trust-access-github/cloudflare"
+  version = "1.0.0"
 
   account_id           = var.cloudflare_account_id
   github_client_id     = var.github_app_client_id
