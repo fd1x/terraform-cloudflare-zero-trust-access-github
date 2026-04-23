@@ -1,4 +1,4 @@
-# see https://registry.terraform.io/providers/cloudflare/cloudflare/latest/docs/resources/zero_trust_access_identity_provider
+# see https://registry.terraform.io/providers/cloudflare/cloudflare/5.18.0/docs/resources/zero_trust_access_identity_provider
 resource "cloudflare_zero_trust_access_identity_provider" "main" {
   account_id = var.account_id
   name       = var.name
@@ -10,7 +10,7 @@ resource "cloudflare_zero_trust_access_identity_provider" "main" {
   }
 }
 
-# see https://registry.terraform.io/providers/cloudflare/cloudflare/latest/docs/resources/zero_trust_access_policy
+# see https://registry.terraform.io/providers/cloudflare/cloudflare/5.18.0/docs/resources/zero_trust_access_policy
 resource "cloudflare_zero_trust_access_policy" "main" {
   account_id = var.account_id
   decision   = "allow"
@@ -26,7 +26,7 @@ resource "cloudflare_zero_trust_access_policy" "main" {
   ]
 }
 
-# see https://registry.terraform.io/providers/cloudflare/cloudflare/latest/docs/resources/zero_trust_access_application
+# see https://registry.terraform.io/providers/cloudflare/cloudflare/5.18.0/docs/resources/zero_trust_access_application
 resource "cloudflare_zero_trust_access_application" "main" {
   account_id                = var.account_id
   allowed_idps              = [cloudflare_zero_trust_access_identity_provider.main.id]
