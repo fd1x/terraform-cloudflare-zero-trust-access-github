@@ -28,7 +28,7 @@ module "access" {
 ### Inputs
 
 | Name | Description | Type | Required |
-| ---- | ----------- | ---- | :------: |
+|------|-------------|------|:--------:|
 | account_id | Cloudflare account ID | `string` | yes |
 | destinations | List of destination URIs to protect (e.g. ["app.example.com/admin", "app.example.com/admin/*"]) | `list(string)` | yes |
 | github_client_id | GitHub OAuth app client ID | `string` | yes |
@@ -40,7 +40,7 @@ module "access" {
 ### Outputs
 
 | Name | Description |
-| ---- | ----------- |
+|------|-------------|
 | application_aud | AUD tag of the Access application (for policy enforcement headers) |
 | application_id | ID of the Access application |
 | identity_provider_id | ID of the GitHub identity provider |
