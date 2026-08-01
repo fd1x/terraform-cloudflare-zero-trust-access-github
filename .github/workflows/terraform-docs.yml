@@ -1,0 +1,16 @@
+---
+
+name: terraform-docs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  terraform-docs:
+    uses: gridwatch/tooling/.github/workflows/terraform-docs.yml@main
