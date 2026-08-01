@@ -12,12 +12,6 @@ output:
     {{ .Content }}
     <!-- END_TF_DOCS -->
 
-# see https://terraform-docs.io/user-guide/configuration/sections/
-sections:
-  show:
-    - inputs
-    - outputs
-
 # see https://terraform-docs.io/user-guide/configuration/settings/
 settings:
   anchor: false
@@ -31,8 +25,14 @@ settings:
 
 # see https://terraform-docs.io/user-guide/configuration/sort/
 sort:
-  by: required
   enabled: true
+  by: required
+
+# see https://terraform-docs.io/user-guide/configuration/sections/
+sections:
+  show:
+    - inputs
+    - outputs
 
 # see https://terraform-docs.io/user-guide/configuration/version/
 version: ">= 0.20.0, < 1.0.0"
