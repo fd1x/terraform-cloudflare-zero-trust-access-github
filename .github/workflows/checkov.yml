@@ -1,0 +1,17 @@
+---
+
+name: IaC Security
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  checkov:
+    uses: gridwatch/tooling/.github/workflows/checkov.yml@main
