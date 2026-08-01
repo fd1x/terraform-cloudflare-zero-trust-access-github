@@ -1,0 +1,27 @@
+---
+
+# see https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
+version: 2
+
+# Private HCP Terraform registry (gridwatch/* modules). The token is the
+# per-repo Dependabot secret TFC_REGISTRY_TOKEN, distributed by
+# infrastructure-github (github_dependabot_secrets.tf) from the team token
+# minted in infrastructure-workspaces.
+registries:
+  terraform-cloud:
+    type: terraform-registry
+    url: https://app.terraform.io
+    token: ${{ secrets.TFC_REGISTRY_TOKEN }}
+
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+
+  - package-ecosystem: "terraform"
+    directory: "/"
+    registries:
+      - terraform-cloud
+    schedule:
+      interval: "weekly"
