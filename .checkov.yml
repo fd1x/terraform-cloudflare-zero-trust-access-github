@@ -1,0 +1,11 @@
+---
+
+# Per-repo Checkov configuration. Inherits the shared `skip-check: CKV_TF_1`
+# from `tooling/checkov.yml` (HCP Terraform usage control rejects git-based
+# module sources, so registry sources with version tags are the only option).
+#
+# Add repo-specific skips below the baseline if needed, with a one-line
+# justification per skip.
+
+skip-check:
+  - CKV_TF_1
