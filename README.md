@@ -4,6 +4,20 @@ Terraform module for Cloudflare Zero Trust Access with GitHub organization membe
 
 Creates a GitHub OAuth identity provider, an allow-policy gated on org membership, and a self-hosted Access application protecting the given URIs.
 
+## Overview
+
+```mermaid
+graph LR
+    A["Module inputs"]:::src --> B["terraform-cloudflare-<br/>zero-trust-access-github"]:::ws
+    B --> C["Access application"]:::res
+    B --> D["GitHub identity<br/>provider"]:::res
+    B --> E["Access policy"]:::res
+
+    classDef src fill:#1E3050,stroke:#8A9BB4,stroke-width:1px,color:#E8EEF7
+    classDef ws fill:#1D6EF5,stroke:#7BA9FF,stroke-width:1px,color:#E8EEF7
+    classDef res fill:#0F1A2E,stroke:#1F3352,stroke-width:1px,color:#C5D1E2
+```
+
 ## Usage
 
 ```hcl
