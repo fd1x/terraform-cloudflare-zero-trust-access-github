@@ -5,3 +5,4 @@
 .checkov.yml
 .terraform/
 plan.json
+secrets.op.env
