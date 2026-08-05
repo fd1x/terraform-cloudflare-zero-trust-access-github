@@ -1,6 +1,6 @@
 ---
 
-name: IaC Security
+name: Checkov
 
 on:
   push:
