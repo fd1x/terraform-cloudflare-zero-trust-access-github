@@ -1,6 +1,8 @@
-# GitHub Copilot Instructions
+# Fleet conventions
 
-This repository is a Terraform workspace in the [@gridwatch](https://github.com/gridwatch) infrastructure fleet. `AGENTS.md` in the repository root carries the full conventions and is authoritative wherever it is more specific than this file.
+This repository is a Terraform workspace in the [@gridwatch](https://github.com/gridwatch) infrastructure fleet. `AGENTS.md` in the repository root carries the repo-specific conventions and is authoritative wherever it is more specific than this file.
+
+This file is the single statement of the conventions shared by every infrastructure workspace. It is rendered from `templates/config/copilot-instructions-terraform.tftpl.md` in `infrastructure-github` and read by two audiences: GitHub Copilot, which loads `.github/copilot-instructions.md` automatically, and Claude, which imports it from `CLAUDE.md`. Neither `AGENTS.md` nor the meta repo restates any of it.
 
 ## Centrally managed files
 
@@ -18,16 +20,33 @@ Editing them here is reverted on the next apply. Propose the change against the 
 - `azurerm_role_assignment` always sets `principal_type`. Without it Azure re-resolves the principal and the apply hangs on RBAC propagation.
 - The `azurerm` provider has no `default_tags` — that is AWS-only. Azure workspaces carry `TerraformOrganization` and `TerraformWorkspace` in the default value of their tags variable.
 - Release tags and container image tags are **date-based**, `vYYYYMMDD-N`. Never semantic versions such as `v1.2.3`.
+- Variables that arrive from a shared HCP Terraform variable set (`project_identifier`, `project_random_string`, `azure_subscription_id_legacy`) carry `# tflint-ignore: terraform_unused_declarations` where the workspace does not use them locally.
 
 ## Naming
 
 Always write **HCP Terraform**. Never `TFC`, `TFE` or `Terraform Cloud`. The `tfe_*` provider and resource names are HashiCorp's and stay as they are; only locally chosen identifiers follow this rule.
 
+**The HCP Terraform workspace name is not always the repository name** — `theater` lives in `infrastructure-theater-server`, `osmium-extractor` in `infrastructure-osmium-extract`. Read the `cloud {}` block in `terraform.tf` rather than inferring from the directory, and check `data.tfe_outputs` references for the wrong identifier.
+
 ## Running Terraform
 
-Terraform runs through Taskfile targets (`task plan`, `task apply`, `task terraform-docs`), never bare `terraform` or `terraform-docs` — the tasks resolve 1Password-backed credentials and pass each repo's own linter and docs configuration.
+Terraform runs through Taskfile targets (`task plan`, `task apply`, `task terraform-docs`), never bare `terraform` or `terraform-docs` — the tasks resolve 1Password-backed credentials and pass each repo's own linter and docs configuration. `task hcp-terraform-auth` / `-status` / `-runs` / `-run` wrap the tfctl CLI for run history and diagnostics; prefer them over `curl` against the HCP Terraform API.
 
-VCS-connected workspaces reject CLI applies. A "manual apply" means confirming the VCS run in the HCP Terraform UI or API; `var.tfe_workspace_auto_apply` defaults to `false` so runs wait for that confirmation.
+VCS-connected workspaces reject CLI applies. A "manual apply" means confirming the VCS run in the HCP Terraform UI or API; `var.tfe_workspace_auto_apply` defaults to `false` so runs wait for that confirmation. Bootstrap and local-mode workspaces (`workspaces`, `identity`, `local-ops`) still use `task apply`.
+
+- **Run triggers stay unconfigured.** Auto-triggered chains have caused stale-code applies. Apply workspaces manually, in dependency order.
+- **Use `import` blocks in `.tf`, never the `terraform import` CLI** — the remote backend needs sensitive variables that only exist during plan and apply.
+- **`removed` blocks reject instance keys**, so a `for_each`'d resource needs `terraform state rm` instead.
+- **An applied `moved` / `removed` / `import` block is a no-op that reads as pending work.** Delete the file once applied, confirm `task plan` is clean, and PR that separately.
+- **Variable sets only inject on remote and agent runs.** Local-mode workspaces need a default on the variable, a `tfvars` entry, or a read through `data.tfe_outputs`.
+- **OIDC federated credential subjects are pinned to the HCP Terraform project** (`main` / `management` / `auxiliary`). A workspace added to a non-default project also needs `azure_federated_workspaces` in `infrastructure-identity/locals.tf` updated, or OIDC fails with `AADSTS700213` and nothing else explains it.
+- **Pull requests never run `terraform plan`.** fmt, tflint, checkov and Super-Linter all pass on a change that removes a key from a local but leaves a consumer referencing it. Run `task plan` yourself before merging anything spanning more than one file.
+
+## Taskfile
+
+Every infrastructure `Taskfile.yml` is byte-identical, with three documented exceptions (`workspaces` tunes parallelism and refresh; `counsel` and `archive` add repo-local includes). Don't add per-repo overrides without recording why.
+
+**Scaffolding a new repo: copy `Taskfile.yml` from `infrastructure-dns`.** Never from `infrastructure-counsel` — it includes `tasks/*.yml` files that exist only there, so `task` fails on missing includes everywhere else, and diffing against it reports identical for something that will not run.
 
 ## Secrets
 
@@ -43,4 +62,6 @@ Local credentials live in `terraform.tfvars` (gitignored) or `secrets.op.env` (1
 
 - Diagrams are **Mermaid** only. No ASCII box drawing.
 - Markdown is linted with `markdownlint` at a 320-character line limit — don't hard-wrap prose at 80.
-- `CLAUDE.md` is a thin entry point: a title line and `@AGENTS.md`, nothing else. Conventions belong in `AGENTS.md`.
+- `CLAUDE.md` is a thin entry point: a title line and two imports, `@AGENTS.md` and `@.github/copilot-instructions.md`. Nothing else. Repo-specific conventions belong in `AGENTS.md`; shared ones belong in the template that renders this file.
+- **`AGENTS.md` documents only what is specific to this repository.** If a rule holds fleet-wide it belongs here instead, and restating it in `AGENTS.md` means two copies that drift.
+- terraform-docs output depends on the pinned version. CI runs the version in `infrastructure-github`'s `locals.tf` (`versions.terraform_docs`) and passes each repo's own `.terraform-docs.yml`; a newer local install reformats markdown tables and fails `fail-on-diff` on every one of them.
