@@ -2,7 +2,9 @@
 
 This repository is a Terraform workspace in the [@gridwatch](https://github.com/gridwatch) infrastructure fleet. `AGENTS.md` in the repository root carries the repo-specific conventions and is authoritative wherever it is more specific than this file.
 
-This file is the single statement of the conventions shared by every infrastructure workspace. It is rendered from `templates/config/copilot-instructions-terraform.tftpl.md` in `infrastructure-github` and read by two audiences: GitHub Copilot, which loads `.github/copilot-instructions.md` automatically, and Claude, which imports it from `CLAUDE.md`. Neither `AGENTS.md` nor the meta repo restates any of it.
+This file is the single statement of the conventions shared by every infrastructure workspace. It is
+rendered from `templates/config/copilot-instructions-terraform.tftpl.md` in `infrastructure-github`,
+so changes go to the template. Don't restate any of it in `AGENTS.md`.
 
 ## Centrally managed files
 
@@ -26,11 +28,18 @@ Editing them here is reverted on the next apply. Propose the change against the 
 
 Always write **HCP Terraform**. Never `TFC`, `TFE` or `Terraform Cloud`. The `tfe_*` provider and resource names are HashiCorp's and stay as they are; only locally chosen identifiers follow this rule.
 
-**The HCP Terraform workspace name is not always the repository name** — `theater` lives in `infrastructure-theater-server`, `osmium-extractor` in `infrastructure-osmium-extract`. Read the `cloud {}` block in `terraform.tf` rather than inferring from the directory, and check `data.tfe_outputs` references for the wrong identifier.
+**The HCP Terraform workspace name is not always the repository name** — `theater` lives in
+`infrastructure-theater-server`, `osmium-extractor` in `infrastructure-osmium-extract`. Read the
+`cloud {}` block in `terraform.tf` rather than inferring from the directory, and check
+`data.tfe_outputs` references for the wrong identifier.
 
 ## Running Terraform
 
-Terraform runs through Taskfile targets (`task plan`, `task apply`, `task terraform-docs`), never bare `terraform` or `terraform-docs` — the tasks resolve 1Password-backed credentials and pass each repo's own linter and docs configuration. `task hcp-terraform-auth` / `-status` / `-runs` / `-run` wrap the tfctl CLI for run history and diagnostics; prefer them over `curl` against the HCP Terraform API.
+Terraform runs through Taskfile targets (`task plan`, `task apply`, `task terraform-docs`), never
+bare `terraform` or `terraform-docs` — the tasks resolve 1Password-backed credentials and pass each
+repo's own linter and docs configuration. `task hcp-terraform-auth` / `-status` / `-runs` / `-run`
+wrap the tfctl CLI for run history and diagnostics; prefer them over `curl` against the HCP Terraform
+API.
 
 VCS-connected workspaces reject CLI applies. A "manual apply" means confirming the VCS run in the HCP Terraform UI or API; `var.tfe_workspace_auto_apply` defaults to `false` so runs wait for that confirmation. Bootstrap and local-mode workspaces (`workspaces`, `identity`, `local-ops`) still use `task apply`.
 
