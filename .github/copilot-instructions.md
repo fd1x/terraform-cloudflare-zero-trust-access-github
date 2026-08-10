@@ -29,9 +29,8 @@ Editing them here is reverted on the next apply. Propose the change against the 
 Always write **HCP Terraform**. Never `TFC`, `TFE` or `Terraform Cloud`. The `tfe_*` provider and resource names are HashiCorp's and stay as they are; only locally chosen identifiers follow this rule.
 
 **The HCP Terraform workspace name is not always the repository name** — `theater` lives in
-`infrastructure-theater-server`, `osmium-extractor` in `infrastructure-osmium-extract`. Read the
-`cloud {}` block in `terraform.tf` rather than inferring from the directory, and check
-`data.tfe_outputs` references for the wrong identifier.
+`infrastructure-theater-server`. Read the `cloud {}` block in `terraform.tf` rather than inferring
+from the directory, and check `data.tfe_outputs` references for the wrong identifier.
 
 ## Running Terraform
 
