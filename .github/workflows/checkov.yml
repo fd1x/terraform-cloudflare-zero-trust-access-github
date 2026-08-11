@@ -17,4 +17,4 @@ permissions:
 
 jobs:
   checkov:
-    uses: gridwatch/tooling/.github/workflows/checkov.yml@main
+    uses: gridwatch/.github/.github/workflows/checkov.yml@main
