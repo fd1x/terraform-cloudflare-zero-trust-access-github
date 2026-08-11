@@ -16,4 +16,4 @@ permissions:
 
 jobs:
   terraform-docs:
-    uses: gridwatch/tooling/.github/workflows/terraform-docs.yml@main
+    uses: gridwatch/.github/.github/workflows/terraform-docs.yml@main
