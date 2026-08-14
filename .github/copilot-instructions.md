@@ -52,7 +52,7 @@ VCS-connected workspaces reject CLI applies. A "manual apply" means confirming t
 
 ## Taskfile
 
-Every infrastructure `Taskfile.yml` is byte-identical, with three documented exceptions (`workspaces` tunes parallelism and refresh; `counsel` and `archive` add repo-local includes). Don't add per-repo overrides without recording why.
+Every infrastructure `Taskfile.yml` is byte-identical, with four documented exceptions (`workspaces` tunes parallelism and refresh; `counsel` and `archive` add repo-local includes; `github` sets `TF_DOCS_DIRS` because it holds more than one Terraform root). Don't add per-repo overrides without recording why.
 
 **Scaffolding a new repo: copy `Taskfile.yml` from `infrastructure-dns`.** Never from `infrastructure-counsel` — it includes `tasks/*.yml` files that exist only there, so `task` fails on missing includes everywhere else, and diffing against it reports identical for something that will not run.
 
