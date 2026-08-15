@@ -19,6 +19,8 @@ Editing them here is reverted on the next apply. Propose the change against the 
 - **Singleton naming**: when a module holds only one resource of a type, name it `main`. Use descriptive identifiers only when there are several.
 - **Field ordering is alphabetical** inside `resource`, `data` and `variable` blocks, with `lifecycle`, `depends_on` and `provisioner` last. Variable fields order as `default`, `description`, `nullable`, `sensitive`, `type`, `validation`.
 - **Every `resource` and `data` block carries a `# see` comment** linking to its Terraform Registry documentation page.
+- **`# see` links are pinned to the provider's constraint floor**, the same version as its `required_providers` entry. Never `latest`.
+- **Bumping a provider rewrites every one of its `# see` links in the same commit.** A link left on the old version documents attributes the workspace no longer allows, and `latest` drifts silently rather than visibly. Nothing lints either case, so review catches it or nothing does.
 - `azurerm_role_assignment` always sets `principal_type`. Without it Azure re-resolves the principal and the apply hangs on RBAC propagation.
 - The `azurerm` provider has no `default_tags` — that is AWS-only. Azure workspaces carry `TerraformOrganization` and `TerraformWorkspace` in the default value of their tags variable.
 - Release tags and container image tags are **date-based**, `vYYYYMMDD-N`. Never semantic versions such as `v1.2.3`.
