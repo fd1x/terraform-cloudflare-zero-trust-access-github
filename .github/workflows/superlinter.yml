@@ -27,5 +27,3 @@ permissions:
 jobs:
   superlinter:
     uses: gridwatch/.github/.github/workflows/terraform-superlinter.yml@main
-    secrets:
-      REPO_ACCESS_TOKEN: ${{ secrets.REPO_ACCESS_TOKEN }}
