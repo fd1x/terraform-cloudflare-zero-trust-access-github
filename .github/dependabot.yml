@@ -1,5 +1,8 @@
 ---
 
+# Managed by gridwatch/infrastructure-github.
+# Manual edits will be overwritten on the next `terraform apply`.
+
 # see https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
 version: 2
 
@@ -13,12 +16,11 @@ registries:
     url: https://app.terraform.io
     token: ${{ secrets.TFC_REGISTRY_TOKEN }}
 
+# `github-actions` is deliberately absent. Every workflow in this fleet is
+# rendered from infrastructure-github, so a Dependabot bump to one is
+# overwritten on the next apply; action versions live in that repository's
+# `local.versions` instead.
 updates:
-  - package-ecosystem: "github-actions"
-    directory: "/"
-    schedule:
-      interval: "weekly"
-
   - package-ecosystem: "terraform"
     directory: "/"
     registries:
