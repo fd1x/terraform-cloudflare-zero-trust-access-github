@@ -25,5 +25,13 @@ updates:
     directory: "/"
     registries:
       - terraform-cloud
+    cooldown:
+      default-days: 7
+      # Excluded from the cooldown above. The cooldown exists to let a
+      # third-party release be withdrawn before we adopt it; a first-party
+      # module has no such window — we cut the tag ourselves, and holding our
+      # own fix back for a week is delay with nothing to show for it.
+      exclude:
+        - "app.terraform.io/gridwatch/*"
     schedule:
       interval: "weekly"
