@@ -1,9 +1,9 @@
 terraform {
   required_providers {
-    # see https://registry.terraform.io/providers/cloudflare/cloudflare/5.23.0/docs
+    # see https://registry.terraform.io/providers/cloudflare/cloudflare/5.24.0/docs
     cloudflare = {
       source  = "cloudflare/cloudflare"
-      version = ">= 5.23.0, < 6.0.0"
+      version = ">= 5.24.0, < 6.0.0"
     }
   }
 
