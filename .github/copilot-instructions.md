@@ -48,7 +48,7 @@ VCS-connected workspaces reject CLI applies. A "manual apply" means confirming t
 - **Run triggers stay unconfigured.** Auto-triggered chains have caused stale-code applies. Apply workspaces manually, in dependency order.
 - **Use `import` blocks in `.tf`, never the `terraform import` CLI** — the remote backend needs sensitive variables that only exist during plan and apply.
 - **`removed` blocks reject instance keys**, so a `for_each`'d resource needs `terraform state rm` instead.
-- **An applied `moved` / `removed` / `import` block is a no-op that reads as pending work.** Delete the file once applied, confirm `task plan` is clean, and PR that separately.
+- **An applied `moved` / `removed` / `import` block is a no-op that looks like pending work.** Delete the file once applied, confirm `task plan` is clean, and PR that separately.
 - **Variable sets only inject on remote and agent runs.** Local-mode workspaces need a default on the variable, a `tfvars` entry, or a read through `data.tfe_outputs`.
 - **OIDC federated credential subjects are pinned to the HCP Terraform project** (`main` / `management` / `auxiliary`). A workspace added to a non-default project also needs `azure_federated_workspaces` in `infrastructure-identity/locals.tf` updated, or OIDC fails with `AADSTS700213` and nothing else explains it.
 - **Pull requests never run `terraform plan`.** fmt, tflint, checkov and Super-Linter all pass on a change that removes a key from a local but leaves a consumer referencing it. Run `task plan` yourself before merging anything spanning more than one file.
@@ -62,7 +62,7 @@ Every infrastructure `Taskfile.yml` is byte-identical, with four documented exce
 ## Secrets
 
 Local credentials live in `terraform.tfvars` (gitignored) or `secrets.op.env` (1Password CLI). Never commit a resolved secret.
-**Every 1Password reference in `secrets.op.env` must be single-quoted, not double-quoted** — the resolver `eval`s the injected output, so double quotes let shell expansion mangle or execute a secret value.
+**Every 1Password reference in `secrets.op.env` must be single-quoted, not double-quoted** — the resolver `eval`s the injected output, so double quotes let shell expansion corrupt or execute a secret value.
 
 ## GitHub Actions
 
