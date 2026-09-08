@@ -8,6 +8,17 @@ name: terraform-docs
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - '.github/CODEOWNERS'
+      - '.github/copilot-instructions.md'
+      - '.github/dependabot.yml'
+      - '.github/workflows/**'
+      - '.gitattributes'
+      - '.gitignore'
+      - '.markdownlint.yml'
+      - 'CLAUDE.md'
+      - 'LICENSE'
+      - 'SECURITY.md'
   pull_request:
     branches: [main]
 
