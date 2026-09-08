@@ -8,6 +8,12 @@ name: Super-Linter
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - '.github/CODEOWNERS'
+      - '.gitattributes'
+      - '.gitignore'
+      - '.tflint.hcl'
+      - 'LICENSE'
   pull_request:
     branches: [main]
 
