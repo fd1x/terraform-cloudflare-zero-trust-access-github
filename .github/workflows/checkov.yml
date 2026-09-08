@@ -8,12 +8,26 @@ name: Checkov
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - '.checkov.yml'
+      - '.github/CODEOWNERS'
+      - '.github/copilot-instructions.md'
+      - '.github/dependabot.yml'
+      - '.github/linters/**'
+      - '.github/workflows/**'
+      - '.gitattributes'
+      - '.gitignore'
+      - '.markdownlint.yml'
+      - '.terraform-docs.yml'
+      - '.tflint.hcl'
+      - 'CLAUDE.md'
+      - 'LICENSE'
+      - 'SECURITY.md'
   pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
-  security-events: write
 
 jobs:
   checkov:
