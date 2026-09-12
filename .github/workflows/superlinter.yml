@@ -17,12 +17,8 @@ on:
   pull_request:
     branches: [main]
 
-# Super-Linter posts commit statuses and a PR summary comment; without these
-# write scopes the token 403s on those API calls (non-fatal, but noisy). The
-# summary comment goes to POST /issues/{n}/comments (the Issues API even for a
-# PR), which is governed by issues:write — pull-requests:write does not cover
-# it. The reusable workflow this calls grants the same scopes — a caller can
-# only cap, not raise, a called workflow's token.
+# Super-Linter posts commit statuses and a PR summary comment, and 403s without
+# these. The summary goes through the Issues API, so it needs issues:write.
 permissions:
   checks: write
   contents: read
