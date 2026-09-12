@@ -8,7 +8,7 @@ so changes go to the template. Don't restate any of it in `AGENTS.md`.
 
 ## Centrally managed files
 
-`.github/workflows/`, `.github/dependabot.yml`, `.github/linters/`, `.gitattributes`, `.gitignore`, `.terraform-docs.yml`, `.tflint.hcl` and `LICENSE` are rendered from templates in the `infrastructure-github` repository and pushed by Terraform. Some repos also receive `.markdownlint.yml`.
+`.github/workflows/`, `.github/dependabot.yml`, `.gitattributes`, `.gitignore`, `.terraform-docs.yml` and `LICENSE` are rendered from templates in the `infrastructure-github` repository and pushed by Terraform. Some repos also receive `.markdownlint.yml`.
 Editing them here is reverted on the next apply. Propose the change against the template instead, and say so when reviewing a pull request that touches one.
 
 ## Terraform conventions
