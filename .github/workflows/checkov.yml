@@ -31,4 +31,5 @@ permissions:
 
 jobs:
   checkov:
+    name: checkov
     uses: gridwatch/.github/.github/workflows/checkov.yml@main
