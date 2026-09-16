@@ -28,4 +28,5 @@ permissions:
 
 jobs:
   superlinter:
+    name: superlinter
     uses: gridwatch/.github/.github/workflows/terraform-superlinter.yml@main
