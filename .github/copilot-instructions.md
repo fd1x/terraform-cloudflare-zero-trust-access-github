@@ -78,6 +78,7 @@ Local credentials live in `terraform.tfvars` (gitignored) or `secrets.op.env` (1
 
 - Diagrams are **Mermaid** only. No ASCII box drawing.
 - Markdown is linted with `markdownlint` at a 320-character line limit — don't hard-wrap prose at 80.
-- `CLAUDE.md` is a thin entry point: a title line and two imports, `@AGENTS.md` and `@.github/copilot-instructions.md`. Nothing else. Repo-specific conventions belong in `AGENTS.md`; shared ones belong in the template that renders this file.
+- No repository rendered this file has a `CLAUDE.md`. In the `infrastructure-*` workspaces Claude Code loads `AGENTS.md` in place of it — what it does for any repository with no `CLAUDE.md` of its own — and each of those `AGENTS.md` files imports this one, so both sets of conventions load from one file.
+- The published `terraform-*` modules carry neither file; their terraform-docs README is the whole contract. Repo-specific conventions belong in `AGENTS.md`; shared ones belong in the template that renders this file.
 - **`AGENTS.md` documents only what is specific to this repository.** If a rule holds fleet-wide it belongs here instead, and restating it in `AGENTS.md` means two copies that drift.
 - terraform-docs output depends on the pinned version. CI runs the version in `infrastructure-github`'s `locals.tf` (`versions.terraform_docs`) and passes each repo's own `.terraform-docs.yml`; a newer local install reformats markdown tables and fails `fail-on-diff` on every one of them.
