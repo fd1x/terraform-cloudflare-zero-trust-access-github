@@ -5,6 +5,10 @@ version: '3'
 
 # see https://taskfile.dev/docs/reference/schema#includes
 includes:
+  claude:
+    taskfile: ../tooling/taskfiles/claude.yml
+    flatten: true
+    optional: true
   default:
     flatten: true
     namespace: 'default'
