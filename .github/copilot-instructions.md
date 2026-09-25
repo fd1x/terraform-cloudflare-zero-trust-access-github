@@ -21,7 +21,7 @@ Editing them here is reverted on the next apply. Propose the change against the 
 - **Every `resource` and `data` block carries a `# see` comment** linking to its Terraform Registry documentation page.
 - **`# see` links are pinned to the provider's constraint floor**, the same version as its `required_providers` entry. Never `latest`.
 - **Bumping a provider rewrites every one of its `# see` links in the same commit.** A link left on the old version documents attributes the workspace no longer allows, and `latest` drifts silently rather than visibly. Nothing lints either case, so review catches it or nothing does.
-- `azurerm_role_assignment` always sets `principal_type`. Without it Azure re-resolves the principal and the apply hangs on RBAC propagation.
+- `azurerm_role_assignment` always sets `principal_type`. Without it Azure re-resolves the principal and the apply stalls on RBAC propagation.
 - The `azurerm` provider has no `default_tags` — that is AWS-only. Azure workspaces carry `TerraformOrganization` and `TerraformWorkspace` in the default value of their tags variable.
 - Release tags and container image tags are **date-based**, `vYYYYMMDD-N`. Never semantic versions such as `v1.2.3`.
 - **The published `terraform-*` modules are the exception and use semver** (`v1.0.0`). The Terraform Registry parses a module tag as semver, and `v20260823-1` has no MINOR or PATCH, so a module tagged that way offers no version to consume. Never ask for a date-based retag on a module repo.
