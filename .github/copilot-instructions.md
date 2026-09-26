@@ -24,7 +24,7 @@ Editing them here is reverted on the next apply. Propose the change against the 
 - `azurerm_role_assignment` always sets `principal_type`. Without it Azure re-resolves the principal and the apply stalls on RBAC propagation.
 - The `azurerm` provider has no `default_tags` — that is AWS-only. Azure workspaces carry `TerraformOrganization` and `TerraformWorkspace` in the default value of their tags variable.
 - Release tags and container image tags are **date-based**, `vYYYYMMDD-N`. Never semantic versions such as `v1.2.3`.
-- **The published `terraform-*` modules are the exception and use semver** (`v1.0.0`). The Terraform Registry parses a module tag as semver, and `v20260823-1` has no MINOR or PATCH, so a module tagged that way offers no version to consume. Never ask for a date-based retag on a module repo.
+- **The published `terraform-*` modules are the exception and use semver** (`v1.0.0`). The Terraform Registry parses a module tag as semver, and `v20260823-1` has no MINOR or PATCH, so a module tagged that way offers no version to consume. Never ask for a date-based re-tag on a module repo.
 - Variables that arrive from a shared HCP Terraform variable set (`project_identifier`, `project_random_string`, `azure_subscription_id_legacy`) carry `# tflint-ignore: terraform_unused_declarations` where the workspace does not use them locally.
 
 ## Naming
@@ -45,7 +45,7 @@ API.
 
 VCS-connected workspaces reject CLI applies. A "manual apply" means confirming the VCS run in the HCP Terraform UI or API; `var.tfe_workspace_auto_apply` defaults to `false` so runs wait for that confirmation. Bootstrap and local-mode workspaces (`workspaces`, `identity`, `local-ops`) still use `task apply`.
 
-- **Run triggers stay unconfigured.** Auto-triggered chains have caused stale-code applies. Apply workspaces manually, in dependency order.
+- **Run triggers stay unconfigured.** Automatically triggered chains have caused stale-code applies. Apply workspaces manually, in dependency order.
 - **Use `import` blocks in `.tf`, never the `terraform import` CLI** — the remote backend needs sensitive variables that only exist during plan and apply.
 - **`removed` blocks reject instance keys**, so a `for_each`'d resource needs `terraform state rm` instead.
 - **An applied `moved` / `removed` / `import` block is a no-op that looks like pending work.** Delete the file once applied, confirm `task plan` is clean, and PR that separately.
@@ -82,4 +82,4 @@ Local credentials live in `terraform.tfvars` (gitignored) or `secrets.op.env` (1
 - No repository rendered this file has a `CLAUDE.md`. In the `infrastructure-*` workspaces Claude Code loads `AGENTS.md` in place of it — what it does for any repository with no `CLAUDE.md` of its own — and each of those `AGENTS.md` files imports this one, so both sets of conventions load from one file.
 - The published `terraform-*` modules carry neither file; their terraform-docs README is the whole contract. Repo-specific conventions belong in `AGENTS.md`; shared ones belong in the template that renders this file.
 - **`AGENTS.md` documents only what is specific to this repository.** If a rule holds fleet-wide it belongs here instead, and restating it in `AGENTS.md` means two copies that drift.
-- terraform-docs output depends on the pinned version. CI runs the version in `infrastructure-github`'s `locals.tf` (`versions.terraform_docs`) and passes each repo's own `.terraform-docs.yml`; a newer local install reformats markdown tables and fails `fail-on-diff` on every one of them.
+- terraform-docs output depends on the pinned version. CI runs the version in `infrastructure-github`'s `locals.tf` (`versions.terraform_docs`) and passes each repo's own `.terraform-docs.yml`; a newer local install formats markdown tables differently and fails `fail-on-diff` on every one of them.
