@@ -32,4 +32,4 @@ permissions:
 jobs:
   checkov:
     name: checkov
-    uses: gridwatch/.github/.github/workflows/checkov.yml@cafc41645fbe5790f2ee7ae9fbb5e4ac9109f2f4  # v20260925-5
+    uses: gridwatch/.github/.github/workflows/checkov.yml@959e126375cd2612c8413d0b1be33a959f47e43f  # v20260926-2
