@@ -1,6 +1,6 @@
 ---
 
-# Managed by gridwatch/infrastructure-github.
+# Managed by fd1x/infrastructure-github.
 # Manual edits will be overwritten on the next `terraform apply`.
 
 name: terraform-docs
@@ -28,4 +28,4 @@ permissions:
 jobs:
   terraform-docs:
     name: terraform-docs
-    uses: gridwatch/.github/.github/workflows/terraform-docs.yml@a20f2296bcfc62f6da16655cfbdd409e1b36cdc9  # v20261011-2
+    uses: fd1x/.github/.github/workflows/terraform-docs.yml@a20f2296bcfc62f6da16655cfbdd409e1b36cdc9  # v20261011-2
