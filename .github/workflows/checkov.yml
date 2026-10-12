@@ -32,4 +32,4 @@ permissions:
 jobs:
   checkov:
     name: checkov
-    uses: fd1x/.github/.github/workflows/checkov.yml@a20f2296bcfc62f6da16655cfbdd409e1b36cdc9  # v20261011-2
+    uses: fd1x/.github/.github/workflows/checkov.yml@282f217baa87b3fc1a0a270777443f893f3ce010  # v20261012-1
