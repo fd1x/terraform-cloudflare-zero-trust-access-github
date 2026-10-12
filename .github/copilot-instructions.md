@@ -1,6 +1,6 @@
 # Fleet conventions
 
-This repository is a Terraform workspace in the [@gridwatch](https://github.com/gridwatch) infrastructure fleet. `AGENTS.md` in the repository root carries the repo-specific conventions and is authoritative wherever it is more specific than this file.
+This repository is a Terraform workspace in the [@fd1x](https://github.com/fd1x) infrastructure fleet. `AGENTS.md` in the repository root carries the repo-specific conventions and is authoritative wherever it is more specific than this file.
 
 This file is the single statement of the conventions shared by every infrastructure workspace. It is
 rendered from `templates/config/copilot-instructions-terraform.tftpl.md` in `infrastructure-github`,
