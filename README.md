@@ -28,7 +28,7 @@ module "access" {
   account_id           = var.cloudflare_account_id
   github_client_id     = var.github_app_client_id
   github_client_secret = var.github_app_client_secret
-  github_owner         = "gridwatch"
+  github_owner         = "fd1x"
   name                 = "My Admin Panel"
 
   destinations = [
