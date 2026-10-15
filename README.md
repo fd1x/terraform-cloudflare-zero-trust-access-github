@@ -22,7 +22,7 @@ graph LR
 
 ```hcl
 module "access" {
-  source  = "app.terraform.io/gridwatch/zero-trust-access-github/cloudflare"
+  source  = "app.terraform.io/fd1x/zero-trust-access-github/cloudflare"
   version = "1.0.0"
 
   account_id           = var.cloudflare_account_id
