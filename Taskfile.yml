@@ -5,20 +5,6 @@ version: '3'
 
 # see https://taskfile.dev/docs/reference/schema#includes
 includes:
-  claude:
-    taskfile: ../tooling/taskfiles/claude.yml
+  terraform-module:
+    taskfile: ../tooling/taskfiles/profiles/terraform-module.yml
     flatten: true
-    optional: true
-  default:
-    flatten: true
-    namespace: 'default'
-    optional: false
-    taskfile: '../tooling/taskfiles/default.yml'
-
-  terraform:
-    flatten: true
-    optional: false
-    namespace: 'terraform'
-    taskfile: '../tooling/taskfiles/terraform.yml'
-
-tasks:
