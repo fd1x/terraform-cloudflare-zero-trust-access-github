@@ -45,7 +45,8 @@ API.
 
 VCS-connected workspaces reject CLI applies. A "manual apply" means confirming the VCS run in the HCP Terraform UI or API; `var.tfe_workspace_auto_apply` defaults to `false` so runs wait for that confirmation. Bootstrap and local-mode workspaces (`workspaces`, `identity`, `local-ops`) still use `task apply`.
 
-- **Run triggers stay unconfigured.** Automatically triggered chains have caused stale-code applies. Apply workspaces manually, in dependency order.
+- **Run triggers stay unconfigured, with two exceptions** in `infrastructure-workspaces/tfe_run_triggers.tf`: `platform` triggers its consumers (`local.platform_consumers`) and `capstone` triggers `theater`.
+  Automatically triggered chains have caused stale-code applies, so add no others; every other workspace applies manually, in dependency order (meta `AGENTS.md`, Terraform Deploy Order).
 - **Use `import` blocks in `.tf`, never the `terraform import` CLI** — the remote backend needs sensitive variables that only exist during plan and apply.
 - **`removed` blocks reject instance keys**, so a `for_each`'d resource needs `terraform state rm` instead.
 - **An applied `moved` / `removed` / `import` block is a no-op that looks like pending work.** Delete the file once applied, confirm `task plan` is clean, and PR that separately.
