@@ -1,25 +1,24 @@
 ---
 
-# Managed by fd1x/infrastructure-github.
+# Rendered from a shared template and pushed by Terraform.
 # Manual edits will be overwritten on the next `terraform apply`.
 
 # see https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
 version: 2
 
-# Private HCP Terraform registry (fd1x/* modules). The token is the
-# per-repo Dependabot secret TFC_REGISTRY_TOKEN, distributed by
-# infrastructure-github (github_dependabot_secrets.tf) from the team token
-# minted in infrastructure-workspaces.
+# Private HCP Terraform registry for the organization's own modules. The
+# token is the per-repo Dependabot secret TFC_REGISTRY_TOKEN, a team token
+# distributed to each repository by Terraform.
 registries:
   terraform-cloud:
     type: terraform-registry
     url: https://app.terraform.io
     token: ${{ secrets.TFC_REGISTRY_TOKEN }}
 
-# `github-actions` is deliberately absent. Every workflow in this fleet is
-# rendered from infrastructure-github, so a Dependabot bump to one is
-# overwritten on the next apply; action versions live in that repository's
-# `local.versions` instead.
+# `github-actions` is deliberately absent. Every workflow in this repository
+# is rendered from a shared template, so a Dependabot bump to one is
+# overwritten on the next apply; action versions are pinned in the template
+# source instead.
 updates:
   - package-ecosystem: "terraform"
     directory: "/"
