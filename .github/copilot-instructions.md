@@ -1,6 +1,6 @@
-# Fleet conventions
+# Shared conventions
 
-This repository is a Terraform workspace in the [@fd1x](https://github.com/fd1x) infrastructure fleet. `AGENTS.md` in the repository root carries the repo-specific conventions and is authoritative wherever it is more specific than this file.
+This repository is a Terraform workspace maintained by [@fd1x](https://github.com/fd1x). `AGENTS.md` in the repository root carries the repo-specific conventions and is authoritative wherever it is more specific than this file.
 
 This file is the single statement of the conventions shared by every infrastructure workspace. It is
 rendered from `templates/config/copilot-instructions-terraform.tftpl.md` in `infrastructure-github`,
@@ -56,7 +56,8 @@ VCS-connected workspaces reject CLI applies. A "manual apply" means confirming t
 
 ## Taskfile
 
-Every infrastructure `Taskfile.yml` is byte-identical, a single include of tooling's `taskfiles/profiles/terraform-workspace.yml`, with five documented exceptions (`workspaces` tunes parallelism and refresh; `counsel` and `archive` add repo-local includes; `secrets` adds the Vault `vault-secret-id` and `get-cert` tasks;
+Every infrastructure `Taskfile.yml` is byte-identical, a single include of the shared `taskfiles/profiles/terraform-workspace.yml` profile in the `tooling` repository,
+with five documented exceptions (`workspaces` tunes parallelism and refresh; `counsel` and `archive` add repo-local includes; `secrets` adds the Vault `vault-secret-id` and `get-cert` tasks;
 `github` holds more than one Terraform root, so it sets `TF_DOCS_DIRS` and adds `init-slice`, `plan-slice`, `validate-slice`, `upgrade-slice` and `state-slice` for its non-root workspaces, plus `dependabot-access-sync` for the org setting its provider cannot manage). Don't add per-repo overrides without recording why.
 
 **Scaffolding a new repo: copy `Taskfile.yml` from `infrastructure-dns`.** Never from `infrastructure-counsel` — it includes `tasks/*.yml` files that exist only there, so `task` fails on missing includes everywhere else, and diffing against it reports identical for something that will not run.
@@ -82,5 +83,5 @@ Local credentials live in `terraform.tfvars` (gitignored) or `secrets.op.env` (1
 - Markdown is linted with `markdownlint` at a 320-character line limit — don't hard-wrap prose at 80.
 - No repository rendered this file has a `CLAUDE.md`. In the `infrastructure-*` workspaces Claude Code loads `AGENTS.md` in place of it — what it does for any repository with no `CLAUDE.md` of its own — and each of those `AGENTS.md` files imports this one, so both sets of conventions load from one file.
 - The published `terraform-*` modules carry neither file; their terraform-docs README is the whole contract. Repo-specific conventions belong in `AGENTS.md`; shared ones belong in the template that renders this file.
-- **`AGENTS.md` documents only what is specific to this repository.** If a rule holds fleet-wide it belongs here instead, and restating it in `AGENTS.md` means two copies that drift.
+- **`AGENTS.md` documents only what is specific to this repository.** If a rule holds for every repository that receives this file it belongs here instead, and restating it in `AGENTS.md` means two copies that drift.
 - terraform-docs output depends on the pinned version. CI runs the version in `infrastructure-github`'s `locals.tf` (`versions.terraform_docs`) and passes each repo's own `.terraform-docs.yml`; a newer local install formats markdown tables differently and fails `fail-on-diff` on every one of them.
