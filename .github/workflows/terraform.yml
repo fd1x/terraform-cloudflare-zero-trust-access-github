@@ -39,12 +39,12 @@ jobs:
       issues: write
       pull-requests: write
       statuses: write
-    uses: fd1x/.github/.github/workflows/terraform-superlinter.yml@6850d1f6666f7bd45d5bf18bb717a8f0f8b15476  # v20261205-4
+    uses: fd1x/.github/.github/workflows/terraform-superlinter.yml@82492b2a2fdc2ba39cbffc207145838e0904aaef  # v20261205-7
 
   checkov:
     name: checkov
-    uses: fd1x/.github/.github/workflows/checkov.yml@6850d1f6666f7bd45d5bf18bb717a8f0f8b15476  # v20261205-4
+    uses: fd1x/.github/.github/workflows/checkov.yml@82492b2a2fdc2ba39cbffc207145838e0904aaef  # v20261205-7
 
   terraform-docs:
     name: terraform-docs
-    uses: fd1x/.github/.github/workflows/terraform-docs.yml@6850d1f6666f7bd45d5bf18bb717a8f0f8b15476  # v20261205-4
+    uses: fd1x/.github/.github/workflows/terraform-docs.yml@82492b2a2fdc2ba39cbffc207145838e0904aaef  # v20261205-7
