@@ -25,7 +25,7 @@ on:
 permissions:
   contents: read
 
-# Each check is "<job name> / <reusable job name>", and all three are required
+# Each check is "<job name> / <reusable job name>", and the first three are required
 # checks; renaming a `name:` blocks every merge until the rulesets follow.
 jobs:
   superlinter:
@@ -39,12 +39,12 @@ jobs:
       issues: write
       pull-requests: write
       statuses: write
-    uses: fd1x/.github/.github/workflows/terraform-superlinter.yml@7011c8970403fa6f0469387e65ee65791c0123c6  # v20261203-1
+    uses: fd1x/.github/.github/workflows/terraform-superlinter.yml@4c9557f32dd29442f938c703d93cfa527a25547e  # v20261205-2
 
   checkov:
     name: checkov
-    uses: fd1x/.github/.github/workflows/checkov.yml@7011c8970403fa6f0469387e65ee65791c0123c6  # v20261203-1
+    uses: fd1x/.github/.github/workflows/checkov.yml@4c9557f32dd29442f938c703d93cfa527a25547e  # v20261205-2
 
   terraform-docs:
     name: terraform-docs
-    uses: fd1x/.github/.github/workflows/terraform-docs.yml@7011c8970403fa6f0469387e65ee65791c0123c6  # v20261203-1
+    uses: fd1x/.github/.github/workflows/terraform-docs.yml@4c9557f32dd29442f938c703d93cfa527a25547e  # v20261205-2
