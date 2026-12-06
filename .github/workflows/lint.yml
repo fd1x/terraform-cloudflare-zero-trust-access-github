@@ -53,7 +53,7 @@ jobs:
       ${{ github.repository_owner == 'fd1x'
       && github.actor != 'dependabot[bot]'
       && !github.event.pull_request.head.repo.fork }}
-    uses: fd1x/.github/.github/workflows/vale.yml@9a2bd69f1a72e5674c46343e3252c5e4de301f73  # v20261206-7
+    uses: fd1x/.github/.github/workflows/vale.yml@bffa193baa2872d71ddad4418b84d1262c5eff5d  # v20261206-8
     # Passed explicitly, never left to the reusable's default: drift would change
     # what gets linted with nothing in review showing it.
     with:
