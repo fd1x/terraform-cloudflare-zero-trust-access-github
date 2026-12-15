@@ -51,7 +51,8 @@ VCS-connected workspaces reject CLI applies. A "manual apply" means confirming t
 - **`removed` blocks reject instance keys**, so a `for_each`'d resource needs `terraform state rm` instead.
 - **An applied `moved` / `removed` / `import` block is a no-op that looks like pending work.** Delete the file once applied, confirm `task plan` is clean, and PR that separately.
 - **Variable sets only inject on remote and agent runs.** Local-mode workspaces need a default on the variable, a `tfvars` entry, or a read through `data.tfe_outputs`.
-- **OIDC federated credential subjects are pinned to the HCP Terraform project** (`main` / `management` / `auxiliary`). A workspace added to a non-default project also needs `azure_federated_workspaces` in `infrastructure-identity/locals.tf` updated, or OIDC fails with `AADSTS700213` and nothing else explains it.
+- **OIDC federated credential subjects are pinned to the HCP Terraform project** (`foundation` / `main` / `management`).
+  A workspace added to or moved into a non-default project also needs `fd1x_workspace_identities` in `infrastructure-identity/fd1x_workspace_identities.tf` updated, or OIDC fails with `AADSTS700213` and nothing else explains it.
 - **Pull requests never run `terraform plan`.** fmt, tflint, checkov and Super-Linter all pass on a change that removes a key from a local but leaves a consumer referencing it. Run `task plan` yourself before merging anything spanning more than one file.
 
 ## Taskfile
