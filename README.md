@@ -1,22 +1,39 @@
 # terraform-cloudflare-zero-trust-access-github
 
-Terraform module for Cloudflare Zero Trust Access with GitHub organization membership as the identity provider.
+> Terraform module for Cloudflare Zero Trust Access with GitHub organization membership as the identity provider.
 
-Creates a GitHub OAuth identity provider, an allow-policy gated on org membership, and a self-hosted Access application protecting the given URIs.
+## Table of Contents
 
-## Overview
+<!-- TOC -->
+- [terraform-cloudflare-zero-trust-access-github](#terraform-cloudflare-zero-trust-access-github)
+  - [Table of Contents](#table-of-contents)
+  - [Requirements](#requirements)
+    - [Development requirements](#development-requirements)
+  - [Usage](#usage)
+    - [Inputs](#inputs)
+    - [Outputs](#outputs)
+  - [Notes](#notes)
+    - [Overview](#overview)
+  - [Author Information](#author-information)
+  - [License](#license)
+<!-- TOC -->
 
-```mermaid
-graph LR
-    A["Module inputs"]:::src --> B["terraform-cloudflare-<br/>zero-trust-access-github"]:::ws
-    B --> C["Access application"]:::res
-    B --> D["GitHub identity<br/>provider"]:::res
-    B --> E["Access policy"]:::res
+## Requirements
 
-    classDef src fill:#1E3050,stroke:#8A9BB4,stroke-width:1px,color:#E8EEF7
-    classDef ws fill:#1D6EF5,stroke:#7BA9FF,stroke-width:1px,color:#E8EEF7
-    classDef res fill:#0F1A2E,stroke:#1F3352,stroke-width:1px,color:#C5D1E2
-```
+- Terraform `v1.16.0` or [newer](https://developer.hashicorp.com/terraform/install), below `v2.0.0`.
+- Cloudflare provider `v5.28.1` or [newer](https://registry.terraform.io/providers/cloudflare/cloudflare/latest), below `v6.0.0`.
+- A GitHub OAuth app, whose client ID and secret the module takes for the identity provider; see [Notes](#notes).
+
+### Development requirements
+
+- Task `v3.55.0` or [newer](https://taskfile.dev/docs/installation).
+- Terraform `v1.16.0` or [newer](https://developer.hashicorp.com/terraform/install).
+- TFLint `v0.66.0` or [newer](https://github.com/terraform-linters/tflint), for `task lint`.
+- Go `v1.27.0` or [newer](https://go.dev/dl/), for `task lint`.
+- markdownlint-cli `v0.50.1` or [newer](https://github.com/igorshubovych/markdownlint-cli), for `task lint`.
+- yamllint `v1.38.0` or [newer](https://github.com/adrienverge/yamllint), for `task lint`.
+- terraform-docs `v0.25.1` or [newer](https://terraform-docs.io/user-guide/installation/), for `task terraform-docs`.
+- Podman `v6.2.1` or [newer](https://podman.io/docs/installation), for `task checkov`.
 
 ## Usage
 
@@ -60,3 +77,35 @@ module "access" {
 | identity_provider_id | ID of the GitHub identity provider |
 | policy_id | ID of the Access policy |
 <!-- END_TF_DOCS -->
+
+## Notes
+
+Creates a GitHub OAuth identity provider, an allow-policy gated on org membership, and a self-hosted Access application protecting the given URIs.
+
+### Overview
+
+```mermaid
+graph LR
+    A["Module inputs"]:::src --> B["terraform-cloudflare-<br/>zero-trust-access-github"]:::ws
+    B --> C["Access application"]:::res
+    B --> D["GitHub identity<br/>provider"]:::res
+    B --> E["Access policy"]:::res
+
+    classDef src fill:#1E3050,stroke:#8A9BB4,stroke-width:1px,color:#E8EEF7
+    classDef ws fill:#1D6EF5,stroke:#7BA9FF,stroke-width:1px,color:#E8EEF7
+    classDef res fill:#0F1A2E,stroke:#1F3352,stroke-width:1px,color:#C5D1E2
+```
+
+## Author Information
+
+This module is maintained by the contributors listed on [GitHub](https://github.com/fd1x/terraform-cloudflare-zero-trust-access-github/graphs/contributors).
+
+## License
+
+Licensed under the Apache License, Version 2.0 (the "License").
+
+You may obtain a copy of the License at [apache.org/licenses/LICENSE-2.0](http://www.apache.org/licenses/LICENSE-2.0).
+
+Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an _"AS IS"_ basis, without WARRANTIES or conditions of any kind, either express or implied.
+
+See the License for the specific language governing permissions and limitations under the License.
