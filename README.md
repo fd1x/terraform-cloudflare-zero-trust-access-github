@@ -39,8 +39,8 @@
 
 ```hcl
 module "access" {
-  source  = "app.terraform.io/fd1x/zero-trust-access-github/cloudflare"
-  version = "1.0.0"
+  source  = "fd1x/zero-trust-access-github/cloudflare"
+  version = "1.1.0"
 
   account_id           = var.cloudflare_account_id
   github_client_id     = var.github_app_client_id
@@ -54,6 +54,24 @@ module "access" {
   ]
 }
 ```
+
+A second application can reuse the identity provider the first one created, rather than create its own:
+
+```hcl
+module "access_reports" {
+  source  = "fd1x/zero-trust-access-github/cloudflare"
+  version = "1.1.0"
+
+  account_id           = var.cloudflare_account_id
+  github_owner         = "example-org"
+  identity_provider_id = module.access.identity_provider_id
+  name                 = "Reports"
+
+  destinations = ["reports.example.com"]
+}
+```
+
+A runnable configuration is in [`examples/basic`](examples/basic).
 
 <!-- BEGIN_TF_DOCS -->
 ### Inputs
@@ -81,7 +99,7 @@ module "access" {
 
 ## Notes
 
-Creates a GitHub OAuth identity provider, an allow-policy gated on org membership, and a self-hosted Access application protecting the given URIs.
+Creates a GitHub OAuth identity provider (unless `identity_provider_id` names an existing one), an allow-policy gated on org membership, and a self-hosted Access application protecting the given URIs.
 
 ### Overview
 
