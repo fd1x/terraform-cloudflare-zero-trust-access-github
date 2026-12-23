@@ -8,6 +8,7 @@ variable "destinations" {
   type        = list(string)
 }
 
+# Validations here read other variables, which needs Terraform 1.9 or later; terraform.tf requires 1.16.
 variable "github_client_id" {
   default     = null
   description = "GitHub OAuth app client ID. Required unless identity_provider_id is set."
