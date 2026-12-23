@@ -9,8 +9,8 @@ output "application_id" {
 }
 
 output "identity_provider_id" {
-  description = "ID of the GitHub identity provider"
-  value       = cloudflare_zero_trust_access_identity_provider.main.id
+  description = "ID of the GitHub identity provider the application uses, created or given"
+  value       = local.identity_provider_id
 }
 
 output "policy_id" {

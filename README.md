@@ -59,22 +59,23 @@ module "access" {
 ### Inputs
 
 | Name | Description | Type | Required |
-|------|-------------|------|:--------:|
+| ---- | ----------- | ---- | :------: |
 | account_id | Cloudflare account ID | `string` | yes |
 | destinations | List of destination URIs to protect (e.g. ["app.example.com/admin", "app.example.com/admin/*"]) | `list(string)` | yes |
-| github_client_id | GitHub OAuth app client ID | `string` | yes |
-| github_client_secret | GitHub OAuth app client secret | `string` | yes |
 | github_owner | GitHub organization name for membership checks | `string` | yes |
 | name | Display name for the Access application and identity provider | `string` | yes |
+| github_client_id | GitHub OAuth app client ID. Required unless identity_provider_id is set. | `string` | no |
+| github_client_secret | GitHub OAuth app client secret. Required unless identity_provider_id is set. | `string` | no |
+| identity_provider_id | ID of an existing GitHub identity provider to reuse. When null, the module creates one from github_client_id and github_client_secret. | `string` | no |
 | session_duration | Session duration for the Access application | `string` | no |
 
 ### Outputs
 
 | Name | Description |
-|------|-------------|
+| ---- | ----------- |
 | application_aud | AUD tag of the Access application (for policy enforcement headers) |
 | application_id | ID of the Access application |
-| identity_provider_id | ID of the GitHub identity provider |
+| identity_provider_id | ID of the GitHub identity provider the application uses, created or given |
 | policy_id | ID of the Access policy |
 <!-- END_TF_DOCS -->
 
