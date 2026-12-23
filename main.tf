@@ -25,7 +25,7 @@ moved {
 resource "cloudflare_zero_trust_access_policy" "main" {
   account_id = var.account_id
   decision   = "allow"
-  name       = "Allow GitHub org members"
+  name       = "${var.name}: allow GitHub org members"
 
   include = [
     {

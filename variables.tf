@@ -48,7 +48,7 @@ variable "identity_provider_id" {
 }
 
 variable "name" {
-  description = "Display name for the Access application and identity provider"
+  description = "Display name for the Access application, its policy and the identity provider it creates"
   type        = string
 }
 

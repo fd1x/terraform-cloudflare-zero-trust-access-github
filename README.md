@@ -63,7 +63,7 @@ module "access" {
 | account_id | Cloudflare account ID | `string` | yes |
 | destinations | List of destination URIs to protect (e.g. ["app.example.com/admin", "app.example.com/admin/*"]) | `list(string)` | yes |
 | github_owner | GitHub organization name for membership checks | `string` | yes |
-| name | Display name for the Access application and identity provider | `string` | yes |
+| name | Display name for the Access application, its policy and the identity provider it creates | `string` | yes |
 | github_client_id | GitHub OAuth app client ID. Required unless identity_provider_id is set. | `string` | no |
 | github_client_secret | GitHub OAuth app client secret. Required unless identity_provider_id is set. | `string` | no |
 | identity_provider_id | ID of an existing GitHub identity provider to reuse. When null, the module creates one from github_client_id and github_client_secret. | `string` | no |
