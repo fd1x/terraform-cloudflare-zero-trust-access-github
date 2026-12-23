@@ -22,7 +22,7 @@
 
 - [Terraform](https://developer.hashicorp.com/terraform/install), at the version `required_version` in [`terraform.tf`](terraform.tf) allows.
 - Cloudflare provider `v5.28.1` or [newer](https://registry.terraform.io/providers/cloudflare/cloudflare/latest), below `v6.0.0`.
-- A GitHub OAuth app, whose client ID and secret the module takes for the identity provider; see [Notes](#notes).
+- A GitHub OAuth app, whose client ID and secret the module takes for the identity provider, unless `identity_provider_id` names an existing GitHub identity provider; see [Notes](#notes).
 
 ### Development requirements
 
@@ -55,7 +55,7 @@ module "access" {
 }
 ```
 
-A second application can reuse the identity provider the first one created, rather than create its own:
+An application can reuse a GitHub identity provider that already exists, rather than create its own:
 
 ```hcl
 module "access_reports" {
@@ -64,12 +64,15 @@ module "access_reports" {
 
   account_id           = var.cloudflare_account_id
   github_owner         = "example-org"
-  identity_provider_id = module.access.identity_provider_id
+  identity_provider_id = var.github_identity_provider_id
   name                 = "Reports"
 
   destinations = ["reports.example.com"]
 }
 ```
+
+Whether to create a provider is decided at plan time, so `identity_provider_id` must be known then: a variable, or an output of another configuration. The output of a module instance created in the same apply is unknown at plan time and fails with `Invalid count argument`.
+Setting `identity_provider_id` on an instance that created its own provider destroys that provider, so move any application still using it first.
 
 A runnable configuration is in [`examples/basic`](examples/basic).
 
@@ -107,7 +110,7 @@ Creates a GitHub OAuth identity provider (unless `identity_provider_id` names an
 graph LR
     A["Module inputs"]:::src --> B["terraform-cloudflare-<br/>zero-trust-access-github"]:::ws
     B --> C["Access application"]:::res
-    B --> D["GitHub identity<br/>provider"]:::res
+    B -.-> D["GitHub identity<br/>provider (optional)"]:::res
     B --> E["Access policy"]:::res
 
     classDef src fill:#1E3050,stroke:#8A9BB4,stroke-width:1px,color:#E8EEF7
