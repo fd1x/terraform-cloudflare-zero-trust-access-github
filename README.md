@@ -22,7 +22,7 @@
 
 - [Terraform](https://developer.hashicorp.com/terraform/install), at the version `required_version` in [`terraform.tf`](terraform.tf) allows.
 - Cloudflare provider `v5.28.1` or [newer](https://registry.terraform.io/providers/cloudflare/cloudflare/latest), below `v6.0.0`.
-- A GitHub OAuth app, whose client ID and secret the module takes for the identity provider; see [Notes](#notes).
+- A GitHub OAuth app, whose client ID and secret the module takes for the identity provider, unless `identity_provider_id` names an existing GitHub identity provider; see [Notes](#notes).
 
 ### Development requirements
 
@@ -39,13 +39,13 @@
 
 ```hcl
 module "access" {
-  source  = "app.terraform.io/fd1x/zero-trust-access-github/cloudflare"
-  version = "1.0.0"
+  source  = "fd1x/zero-trust-access-github/cloudflare"
+  version = "1.1.0"
 
   account_id           = var.cloudflare_account_id
   github_client_id     = var.github_app_client_id
   github_client_secret = var.github_app_client_secret
-  github_owner         = "fd1x"
+  github_owner         = "example-org"
   name                 = "My Admin Panel"
 
   destinations = [
@@ -55,6 +55,27 @@ module "access" {
 }
 ```
 
+An application can reuse a GitHub identity provider that already exists, rather than create its own:
+
+```hcl
+module "access_reports" {
+  source  = "fd1x/zero-trust-access-github/cloudflare"
+  version = "1.1.0"
+
+  account_id           = var.cloudflare_account_id
+  github_owner         = "example-org"
+  identity_provider_id = var.github_identity_provider_id
+  name                 = "Reports"
+
+  destinations = ["reports.example.com"]
+}
+```
+
+Whether to create a provider is decided at plan time, so `identity_provider_id` must be known then: a variable, or an output of another configuration. The output of a module instance created in the same apply is unknown at plan time and fails with `Invalid count argument`.
+Setting `identity_provider_id` on an instance that created its own provider destroys that provider, so move any application still using it first.
+
+A runnable configuration is in [`examples/basic`](examples/basic).
+
 <!-- BEGIN_TF_DOCS -->
 ### Inputs
 
@@ -62,10 +83,11 @@ module "access" {
 |------|-------------|------|:--------:|
 | account_id | Cloudflare account ID | `string` | yes |
 | destinations | List of destination URIs to protect (e.g. ["app.example.com/admin", "app.example.com/admin/*"]) | `list(string)` | yes |
-| github_client_id | GitHub OAuth app client ID | `string` | yes |
-| github_client_secret | GitHub OAuth app client secret | `string` | yes |
 | github_owner | GitHub organization name for membership checks | `string` | yes |
-| name | Display name for the Access application and identity provider | `string` | yes |
+| name | Display name for the Access application, its policy and the identity provider it creates | `string` | yes |
+| github_client_id | GitHub OAuth app client ID. Required unless identity_provider_id is set. | `string` | no |
+| github_client_secret | GitHub OAuth app client secret. Required unless identity_provider_id is set. | `string` | no |
+| identity_provider_id | ID of an existing GitHub identity provider to reuse. When null, the module creates one from github_client_id and github_client_secret. | `string` | no |
 | session_duration | Session duration for the Access application | `string` | no |
 
 ### Outputs
@@ -74,13 +96,13 @@ module "access" {
 |------|-------------|
 | application_aud | AUD tag of the Access application (for policy enforcement headers) |
 | application_id | ID of the Access application |
-| identity_provider_id | ID of the GitHub identity provider |
+| identity_provider_id | ID of the GitHub identity provider the application uses, created or given |
 | policy_id | ID of the Access policy |
 <!-- END_TF_DOCS -->
 
 ## Notes
 
-Creates a GitHub OAuth identity provider, an allow-policy gated on org membership, and a self-hosted Access application protecting the given URIs.
+Creates a GitHub OAuth identity provider (unless `identity_provider_id` names an existing one), an allow-policy gated on org membership, and a self-hosted Access application protecting the given URIs.
 
 ### Overview
 
@@ -88,7 +110,7 @@ Creates a GitHub OAuth identity provider, an allow-policy gated on org membershi
 graph LR
     A["Module inputs"]:::src --> B["terraform-cloudflare-<br/>zero-trust-access-github"]:::ws
     B --> C["Access application"]:::res
-    B --> D["GitHub identity<br/>provider"]:::res
+    B -.-> D["GitHub identity<br/>provider (optional)"]:::res
     B --> E["Access policy"]:::res
 
     classDef src fill:#1E3050,stroke:#8A9BB4,stroke-width:1px,color:#E8EEF7

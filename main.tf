@@ -1,5 +1,11 @@
+locals {
+  identity_provider_id = var.identity_provider_id != null ? var.identity_provider_id : cloudflare_zero_trust_access_identity_provider.main[0].id
+}
+
 # see https://registry.terraform.io/providers/cloudflare/cloudflare/5.28.1/docs/resources/zero_trust_access_identity_provider
 resource "cloudflare_zero_trust_access_identity_provider" "main" {
+  count = var.identity_provider_id == null ? 1 : 0
+
   account_id = var.account_id
   name       = var.name
   type       = "github"
@@ -10,16 +16,21 @@ resource "cloudflare_zero_trust_access_identity_provider" "main" {
   }
 }
 
+moved {
+  from = cloudflare_zero_trust_access_identity_provider.main
+  to   = cloudflare_zero_trust_access_identity_provider.main[0]
+}
+
 # see https://registry.terraform.io/providers/cloudflare/cloudflare/5.28.1/docs/resources/zero_trust_access_policy
 resource "cloudflare_zero_trust_access_policy" "main" {
   account_id = var.account_id
   decision   = "allow"
-  name       = "Allow GitHub org members"
+  name       = "${var.name}: allow GitHub org members"
 
   include = [
     {
       github_organization = {
-        identity_provider_id = cloudflare_zero_trust_access_identity_provider.main.id
+        identity_provider_id = local.identity_provider_id
         name                 = var.github_owner
       }
     }
@@ -29,7 +40,7 @@ resource "cloudflare_zero_trust_access_policy" "main" {
 # see https://registry.terraform.io/providers/cloudflare/cloudflare/5.28.1/docs/resources/zero_trust_access_application
 resource "cloudflare_zero_trust_access_application" "main" {
   account_id                = var.account_id
-  allowed_idps              = [cloudflare_zero_trust_access_identity_provider.main.id]
+  allowed_idps              = [local.identity_provider_id]
   auto_redirect_to_identity = true
   name                      = var.name
   session_duration          = var.session_duration
